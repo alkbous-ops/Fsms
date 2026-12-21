@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سجلات الجودة وسلامة الغذاء</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F4;--c:#fff;--ink:#102A2C;--mu:#58716F;--ln:#D6E2E0;--br:#0D6B66;--bt:#fff;--ok:#1E8A4B;--bad:#C0352B;--warn:#B07300;--mute:#64797B;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1416;--c:#132226;--ink:#E4EFEE;--mu:#92ABAC;--ln:#243A3D;--br:#4CC3B9;--bt:#06211F;--ok:#4CC380;--bad:#F0776D;--warn:#E8B04A;--mute:#92ABAC;color-scheme:dark}}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.6 Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--br);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--br);color:var(--bt);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));z-index:9}
+.hw{display:flex;gap:10px;align-items:center}.hw>div:first-child{flex:1;min-width:0}
+h1{margin:0;font-size:18px;font-weight:800}header p{margin:0;font-size:12px;opacity:.85}
+#hu{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600}#hn{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{font:inherit;font-size:12px;background:transparent;color:var(--bt);border:1px solid var(--bt);border-radius:8px;padding:2px 10px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.c{background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:14px;margin:12px 0}
+h3{margin:0 0 8px;font-size:15px}.mu{color:var(--mu);font-size:13px}.pad{padding:12px}
+.ok{--sc:var(--ok)}.bad{--sc:var(--bad)}.warn{--sc:var(--warn)}.mute{--sc:var(--mute)}
+.big{font-size:54px;font-weight:800;line-height:1.1;color:var(--br)}
+.sb{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--ln);margin:10px 0}.sb span{background:var(--sc)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.lg span{color:var(--sc);font-weight:600}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.k3 div{background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:12px;color:var(--mu)}.k3 b{display:block;font-size:24px;color:var(--ink)}
+.br{display:grid;grid-template-columns:130px 1fr 28px;gap:8px;align-items:center;padding:6px 0;cursor:pointer;font-size:13px}.br div{background:var(--ln);height:8px;border-radius:5px}.br i{display:block;height:100%;background:var(--br);border-radius:5px}
+.r{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}.r:last-child{border:0}.gr{flex:1;min-width:0}.ic{font-size:22px;font-style:normal}
+.p{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:var(--sc);background:color-mix(in srgb,var(--sc) 15%,transparent);white-space:nowrap}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.ch button{font:inherit;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:8px 4px;cursor:pointer}.ch i{display:block;font-style:normal;font-size:22px}.ch .on{border:2px solid var(--br);font-weight:600}
+label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mu)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--c);color:var(--ink)}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.row select{flex:1}.row .mu{flex:1}.row input{flex:1;width:auto;min-width:120px}
+.b{font:inherit;font-weight:600;border:1px solid var(--br);border-radius:8px;padding:8px 14px;margin:0;background:var(--br);color:var(--bt);cursor:pointer;display:inline-block}.g{background:transparent;color:var(--br)}.d{background:var(--bad);border-color:var(--bad);color:#fff}
+.b:disabled{opacity:.6}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--c);border-top:1px solid var(--ln);padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px));z-index:9}nav button{flex:1;font:inherit;font-size:12px;border:0;background:none;color:var(--mu);padding:8px 0;cursor:pointer}nav i{display:block;font-style:normal;font-size:20px}nav .on{color:var(--br);font-weight:800}
+.gated nav,.gated #hu{display:none}
+#t{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}#t.on{opacity:1}
+.gh{margin:14px 0 6px;font-size:13px;color:var(--mu)}.fi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--ln)}.fi .b{padding:4px 10px}
+.md{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.md button{font:inherit;font-weight:600;text-align:center;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 8px;cursor:pointer}
+.md button small{display:block;font-weight:400;font-size:11px;color:var(--mu)}
+.md .on{border:2px solid var(--br);background:color-mix(in srgb,var(--br) 10%,var(--c))}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fo{font:inherit;display:flex;gap:8px;align-items:center;text-align:start;border:1px solid var(--ln);background:var(--c);color:var(--ink);border-radius:10px;padding:10px;cursor:pointer;min-width:0}
+.fo .t{flex:1;min-width:0;font-size:13px}.fo .n{font-weight:800;color:var(--br)}.fo.z{opacity:.55}
+.fh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fh b{flex:1;min-width:0}
+.info{margin-top:12px;padding:10px;border-radius:8px;background:var(--bg);font-size:12px;color:var(--mu)}
+.pvb{padding:3px 10px;font-size:12px}
+#pv{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.pvh{display:flex;gap:8px;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--br);color:var(--bt)}
+.pvh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#pvb{flex:1;min-height:0;overflow:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#pvb canvas{display:block;width:100%;height:auto;margin:0 auto 10px;border:1px solid var(--ln);background:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.tabs button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--ln);background:var(--c);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer}.tabs .on{border:2px solid var(--br);font-weight:600}
+.tw{overflow:auto;max-width:100%}.tw table{border-collapse:collapse;font-size:13px;background:var(--c)}.tw td{border:1px solid var(--ln);padding:4px 8px;white-space:nowrap}
+.dw{contain:paint;overflow:auto;border:1px solid var(--ln);border-radius:8px;background:#fff}
+.sl{background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px}.sl h3{color:var(--br)}.sl p{margin:4px 0}
+.txt{white-space:pre-wrap;background:var(--c);padding:12px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hw"><div><h1>سجلات الجودة وسلامة الغذاء</h1><p>سجلات رقمية بدل الورق</p></div><div id="hu" hidden><span id="hn"></span><button class="hb" data-a="out">خروج</button></div></div></header>
+<main id="v"></main>
+<nav><button data-v="home"><i>📊</i>لوحة المتابعة</button><button data-v="new"><i>➕</i>سجل جديد</button><button data-v="list"><i>📂</i>المجلدات والبحث</button><button data-v="acc"><i>👤</i>حسابي</button></nav>
+<div id="pv" hidden><div class="pvh"><b id="pvt"></b><button class="hb" data-a="pvdl">تنزيل</button><button class="hb" data-a="pvx">إغلاق ✕</button></div><div id="pvb"></div></div>
+<div id="t" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ============================================================
+   الصق هنا بيانات مشروع Firebase الخاص بك (من إعدادات المشروع > تطبيق الويب)
+   ============================================================ */
+const FIREBASE_CONFIG={
+ apiKey:"",
+ authDomain:"",
+ projectId:"",
+ storageBucket:"",
+ messagingSenderId:"",
+ appId:""
+};
+
+const ST=[['مطابق','ok'],['غير مطابق','bad'],['قيد المتابعة','warn'],['مغلق','mute']];
+const AS=[['ساري','ok'],['قيد المراجعة','warn'],['ملغي','mute']],AR=['sop','frm','pol','hcp','rep','doc'],ALL=[...ST,...AS];
+const AL={add:'أضاف سجلًا',edit:'عدّل سجلًا',del:'حذف سجلًا',login:'سجّل الدخول'};
+const RAW={
+rm:['📦','استلام مواد خام','المورد;الصنف;رقم التشغيلة;الكمية#n;درجة الحرارة °م#n;حالة التغليف=سليم/تالف/مفتوح'],
+ccp:['🔥','مراقبة CCP','نقطة CCP;المعلمة;الحد الحرج;القراءة الفعلية;الإجراء التصحيحي#a'],
+prp:['🧼','نظافة وتطهير','المنطقة;النشاط=تنظيف/تطهير/تنظيف عميق;المادة المستخدمة;التركيز;الفحص البصري=نظيف/غير نظيف'],
+tmp:['🌡️','درجات الحرارة','الوحدة;القراءة °م#n;الحد المسموح'],
+pst:['🪲','مكافحة الآفات','المنطقة;رقم المصيدة;نوع الآفة;العدد#n;الإجراء'],
+cal:['⚖️','معايرة أجهزة','الجهاز;الرقم الكودي;المعايرة القادمة#d;النتيجة=ضمن الحدود/خارج الحدود'],
+nc:['⚠️','عدم مطابقة / CAPA','الوصف#a;القسم;السبب الجذري#a;الإجراء التصحيحي#a;الموعد النهائي#d'],
+cmp:['📣','شكوى عميل','العميل;المنتج;رقم التشغيلة;نوع الشكوى=جودة/أجسام غريبة/تغليف/أخرى;الإجراء#a'],
+aud:['🔍','تدقيق داخلي','القسم;بند المواصفة;الملاحظة#a;التصنيف=رئيسية/ثانوية/ملاحظة'],
+trn:['🎓','تدريب','الموضوع;المدرب;عدد الحضور#n;المدة (ساعة)#n'],
+sup:['🚚','تقييم مورد','المورد;الدرجة من 100#n;القرار=معتمد/مشروط/مستبعد'],
+fp:['✅','فحص منتج نهائي','المنتج;رقم التشغيلة;الاختبار;النتيجة'],
+md:['🧲','كاشف المعادن','خط الإنتاج;العينة=Fe/Non-Fe/SS;تم الكشف=لا/نعم'],
+doc:['📄','رقابة الوثائق','اسم الوثيقة;الكود;الإصدار;المراجعة القادمة#d;الإجراء=إصدار/تعديل/إلغاء'],
+trc:['🔁','تتبع واستدعاء','المنتج;رقم التشغيلة;نسبة التتبع %#n;الزمن (دقيقة)#n'],
+sop:['📘','إجراء (SOP)','كود الإجراء;عنوان الإجراء;الإصدار;القسم المسؤول;تاريخ الإصدار#d;المراجعة القادمة#d'],
+frm:['📝','نموذج (Form)','كود النموذج;اسم النموذج;الإصدار;مرتبط بإجراء;مدة الحفظ'],
+pol:['🏛️','سياسة / دليل','اسم الوثيقة;الإصدار;معتمدة من;تاريخ الاعتماد#d'],
+hcp:['🗂️','HACCP وتحليل المخاطر','المنتج أو الخط;نوع الوثيقة=خطة HACCP/تحليل المخاطر/مخطط انسيابي/مصفوفة CCP وOPRP;الإصدار;المراجعة القادمة#d'],
+rep:['📊','تقرير','اسم التقرير;الفترة;موجه إلى'],
+hyg:['🧤','نظافة وصحة العاملين','اسم العامل;القسم;نوع الفحص=نظافة شخصية/فحص طبي/زي موحد/تدريب صحي'],
+wtr:['💧','تحليل مياه','نقطة العينة;الكلور الحر ppm#n;pH#n;العد البكتيري'],
+alg:['🥜','مسببات الحساسية','المنتج;مسبب الحساسية;إجراء الفصل;فحص الملصق=مطابق/غير مطابق'],
+gls:['🔬','زجاج وبلاستيك هش','المنطقة;البند;الوضع=سليم/مكسور/مفقود'],
+wst:['♻️','النفايات','نوع النفايات;الكمية#n;الجهة المستلمة'],
+gmp:['🏭','جولة تفتيش GMP','المنطقة;عدد الملاحظات#n;أبرز المخالفات#a'],
+rsk:['🛡️','دفاع وغش غذائي','نوع التقييم=دفاع غذائي/غش غذائي;التهديد;درجة المخاطرة=منخفضة/متوسطة/عالية;إجراء الرقابة#a'],
+mnt:['🔧','صيانة وقائية','الماكينة;نوع الصيانة=وقائية/تصحيحية;الفني;الصيانة القادمة#d'],
+lab:['🧫','اختبار معملي','العينة;الاختبار;النتيجة;الحد المسموح;المعمل'],
+ver:['☑️','تحقق وتصديق','العملية;تحقق أم تصديق=تحقق/تصديق;الطريقة;النتيجة'],
+mgr:['🧭','مراجعة الإدارة','الحضور;القرارات#a;المسؤول عن التنفيذ;موعد المتابعة#d']};
+const GR=[['التشغيل اليومي',['rm','tmp','ccp','md','fp','prp','pst','mnt']],['الصحة والبيئة والمخاطر',['hyg','wtr','alg','gls','wst','gmp','rsk']],['التحقق والمتابعة والتحسين',['cal','ver','lab','aud','nc','cmp','trc','mgr','sup','trn']],['الأرشيف والوثائق',['sop','frm','pol','hcp','rep','doc']]];
+const P=s=>s.split(';').map(x=>{let[l,o]=x.split('='),t='text';if(o)t='sel';else{const m=l.match(/#([nda])$/);if(m){t={n:'number',d:'date',a:'area'}[m[1]];l=l.slice(0,-2)}}return{l,t,o:o&&o.split('/')}});
+const TY={};for(const k in RAW){const[i,n,f]=RAW[k];TY[k]={i,n,f:P(f)}}
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const nz=s=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'');
+const stamp=()=>new Date().toISOString(),rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmtT=s=>{if(!s)return'';try{return new Date(s).toLocaleString('ar-EG-u-nu-latn',{dateStyle:'short',timeStyle:'short'})}catch(e){return s}};
+let FL=[],RM=[],recs=[],users=[],logs=[],db=null,auth=null,app2=null,ld=false,AUTHREADY=false,SU=false,BOOT=false,JUSTLOGIN=false,unsubs=[],ME=null,MODE='data',view='home',F={q:'',t:'',s:''},cur=null,ed=null,tm,lastAS='',PVF=null,PVD=null;
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),3200)};
+const norm=r=>r&&TY[r.type]&&r.id?{id:String(r.id),type:r.type,mode:r.mode=='file'?'file':'data',title:String(r.title||''),date:String(r.date||today()).slice(0,10),by:String(r.by||''),st:ALL.some(s=>s[0]==r.st)?r.st:ST[2][0],note:String(r.note||''),d:r.d&&typeof r.d=='object'?r.d:{},files:Array.isArray(r.files)?r.files.filter(x=>x&&x.id&&x.n>0).map(x=>({id:String(x.id),name:String(x.name||'file'),size:+x.size||0,n:+x.n})):[],cb:String(r.cb||''),ca:String(r.ca||''),ub:String(r.ub||''),ua:String(r.ua||'')}:null;
+const normU=(u,id)=>u&&u.un?{id,name:String(u.name||u.un),un:String(u.un),role:u.role=='admin'?'admin':'user',on:u.on!==false}:null;
+const unameN=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,'');
+const toEmail=v=>{v=unameN(v);return v.includes('@')?v:v+'@fsms.local'};
+const validUn=u=>u.includes('@')?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u):/^[a-z0-9._-]{3,}$/.test(u);
+const who=()=>ME?ME.name:'';
+const rt=r=>r.mode=='file'?(r.title||'ملف'):(r.d[TY[r.type].f[0].l]||'');
+const canDel=r=>!ME||ME.role=='admin'||!r.cb||r.cb==ME.name;
+/* ===== الدخول ===== */
+const authState=()=>!AUTHREADY?'load':!ME?(SU?'setup':'login'):'ok';
+function chip(){$('#hu').hidden=!ME;if(ME)$('#hn').textContent='👤 '+ME.name}
+function refresh(){
+ const a=authState();chip();document.body.classList.toggle('gated',a!='ok');
+ if(a!='ok'){if(lastAS!=a){lastAS=a;gateView(a)}return}
+ if(lastAS!='ok'){lastAS='ok';go(view=='new'?'home':view)}else render()}
+function gateView(a){
+ $('#v').innerHTML=a=='load'?'<p class="mu pad">جارٍ التحميل…</p>':a=='setup'?`<div class="c"><h3>إنشاء حساب المدير</h3><p class="mu">يُستخدم مرة واحدة فقط عند أول تشغيل. أول حساب يصبح مدير النظام، ومنه تضيف باقي الفريق.</p><label>الاسم الظاهر</label><input id="su-n" autocomplete="name"><label>اسم المستخدم (إنجليزي بدون مسافات، أو بريد إلكتروني)</label><input id="su-u" autocapitalize="off" autocomplete="username"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="su-p" type="password" autocomplete="new-password"><label>تأكيد كلمة المرور</label><input id="su-p2" type="password" autocomplete="new-password"><div class="row"><button class="b" data-a="setup">إنشاء الحساب</button><button class="b g" data-a="gologin">رجوع</button></div></div>`:`<div class="c"><h3>تسجيل الدخول</h3><label>اسم المستخدم أو البريد</label><input id="lu" autocapitalize="off" autocomplete="username"><label>كلمة المرور</label><input id="lp" type="password" autocomplete="current-password"><div class="row"><button class="b" data-a="login">دخول</button><button class="b g" data-a="forgot">نسيت كلمة المرور</button></div><p class="mu">ليس لديك حساب؟ اطلب من مدير النظام إنشاء حساب لك.</p><div class="row"><button class="b g" data-a="gosetup">أول تشغيل؟ إنشاء حساب المدير</button></div></div>`}
+async function login(){
+ const v=$('#lu').value.trim(),pw=$('#lp').value,bad='اسم المستخدم أو كلمة المرور غير صحيحة';
+ if(!v||!pw)return toast(bad);JUSTLOGIN=true;
+ try{await auth.signInWithEmailAndPassword(toEmail(v),pw)}catch(e){JUSTLOGIN=false;toast(e.code=='auth/too-many-requests'?'محاولات كثيرة، انتظر قليلًا ثم حاول':e.code=='auth/network-request-failed'?'تحقق من الاتصال بالإنترنت':bad)}}
+async function forgot(){
+ const v=unameN($('#lu').value);
+ if(!v.includes('@'))return toast('استعادة كلمة المرور بالرابط تعمل للحسابات المسجلة ببريد إلكتروني فقط. غير ذلك اطلب من المدير.');
+ try{await auth.sendPasswordResetEmail(v);toast('تم إرسال رابط إعادة التعيين إلى بريدك')}catch(e){toast('تعذر إرسال الرابط')}}
+async function setup(){
+ const name=$('#su-n').value.trim(),un=unameN($('#su-u').value),p=$('#su-p').value;
+ if(!name||!validUn(un))return toast('اكتب الاسم واسم مستخدم صحيحًا (3 أحرف إنجليزية على الأقل بدون مسافات)');
+ if(p.length<6)return toast('كلمة المرور 6 أحرف على الأقل');if(p!=$('#su-p2').value)return toast('تأكيد كلمة المرور غير مطابق');
+ BOOT=true;let cu=null;
+ try{
+  cu=(await auth.createUserWithEmailAndPassword(toEmail(un),p)).user;
+  const u={name,un,role:'admin',on:true,ca:stamp()},b=db.batch();
+  b.set(db.doc('users/'+cu.uid),u);b.set(db.doc('meta/init'),{t:stamp(),by:cu.uid});await b.commit();
+  ME=normU(u,cu.uid);AUTHREADY=true;SU=false;BOOT=false;startSubs();lastAS='';refresh();toast('تم إنشاء حساب المدير')}
+ catch(e){
+  BOOT=false;if(cu)try{await cu.delete()}catch(_){}
+  toast(e.code=='auth/email-already-in-use'?'اسم المستخدم مستخدم، جرّب تسجيل الدخول':e.code=='permission-denied'||/permission/i.test(e.message||'')?'النظام أُنشئ من قبل. سجّل الدخول بحسابك':'تعذر إنشاء الحساب')}}
+function startSubs(){
+ stopSubs();ld=true;
+ unsubs.push(db.collection('records').onSnapshot(s=>{ld=false;recs=s.docs.map(x=>norm(x.data())).filter(Boolean);render()},()=>{ld=false;render();toast('تعذر تحميل السجلات')}));
+ unsubs.push(db.doc('users/'+ME.id).onSnapshot(s=>{
+  if(!s.exists||s.data().on===false){toast('تم إيقاف حسابك');auth.signOut()}
+  else{const x=normU(s.data(),ME.id);if(x){ME=x;chip()}}},()=>{}));
+ if(ME.role=='admin'){
+  unsubs.push(db.collection('users').onSnapshot(s=>{users=s.docs.map(x=>normU(x.data(),x.id)).filter(Boolean);if(view=='acc')accDraw()},()=>{}));
+  unsubs.push(db.collection('log').orderBy('t','desc').limit(200).onSnapshot(s=>{logs=s.docs.map(x=>x.data());if(view=='acc')accDraw()},()=>{}))}}
+function stopSubs(){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];recs=[];users=[];logs=[]}
+async function logEv(a,r){if(!ME)return;try{const id=rid();await db.doc('log/'+id).set({id,t:stamp(),u:ME.name,a,ty:r?r.type:'',ti:r?rt(r):'',rid:r?r.id:''})}catch(e){}}
+/* ===== السجلات ===== */
+async function put(r){try{await db.doc('records/'+r.id).set(r);return true}catch(e){toast('تعذر الحفظ: لا تملك صلاحية التعديل');return false}}
+async function del(id){const r=recs.find(y=>y.id==id),fs=r?r.files:[];
+ try{await db.doc('records/'+id).delete();fs.forEach(x=>delf(x).catch(()=>{}));if(r)logEv('del',r)}catch(e){toast('تعذر الحذف')}}
+const sk=r=>(ALL.find(s=>s[0]==r.st)||ST[3])[1];
+const item=r=>{const T=TY[r.type];return`<div class="r" data-id="${E(r.id)}"><span class="ic">${T.i}</span><div class="gr"><b>${T.n}</b><div class="mu">${E(rt(r)||'—')} – ${E(r.ub||r.by||'')} – ${E(r.date)}${r.files.length?' 📎'+r.files.length:''}</div></div>${r.files.length?`<button class="b g pvb" data-pv="${E(r.id)}|0">فتح</button>`:''}<span class="p ${sk(r)}">${r.st}</span></div>`};
+function home(){
+ const O=recs.filter(r=>!AR.includes(r.type)),n=O.length,c=s=>O.filter(r=>r.st==s).length,m=today().slice(0,7);
+ const open=O.filter(r=>r.st==ST[1][0]||r.st==ST[2][0]).sort((a,b)=>b.date.localeCompare(a.date));
+ const by=Object.entries(TY).map(([k,T])=>[k,T,recs.filter(r=>r.type==k).length]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]),mx=by[0]?by[0][2]:1;
+ $('#v').innerHTML=ld?'<p class="mu pad">جارٍ تحميل السجلات…</p>':!recs.length?`<div class="c"><h3>ابدأ بأول سجل</h3><p class="mu">اختر المجلد المناسب من 31 نوعًا، ثم اكتب بيانات السجل أو ارفع ملفًا جاهزًا. ستظهر هنا نسبة المطابقة والبنود المفتوحة.</p><button class="b" data-go="new">سجل جديد</button></div>`:
+ `<div class="c"><div class="big">${n?Math.round(c(ST[0][0])/n*100):0}%</div><div class="mu">نسبة المطابقة من ${n} سجل تشغيل</div><div class="sb">${ST.map(([s,k])=>`<span class="${k}" style="width:${c(s)/(n||1)*100}%"></span>`).join('')}</div><div class="lg">${ST.map(([s,k])=>`<span class="${k}">${s} ${c(s)}</span>`).join('')}</div></div>
+<div class="k3"><div><b>${open.length}</b>تحتاج متابعة</div><div><b>${recs.filter(r=>r.date.startsWith(m)).length}</b>هذا الشهر</div><div data-t="_a"><b>${recs.length-n}</b>وثائق في الأرشيف</div></div>
+<div class="c"><h3>السجلات حسب النوع</h3>${by.map(([k,T,x])=>`<div class="br" data-t="${k}"><span>${T.i} ${T.n}</span><div><i style="width:${x/mx*100}%"></i></div><b>${x}</b></div>`).join('')}</div>
+<div class="c"><h3>تحتاج متابعة</h3>${open.slice(0,8).map(item).join('')||'<p class="mu">لا توجد بنود مفتوحة.</p>'}</div>`}
+function form(){
+ const r=ed,t=r?r.type:cur;FL=r?[...r.files]:[];RM=[];
+ if(r)MODE=r.mode;
+ $('#v').innerHTML=(r?`<div class="c"><h3>${TY[t].i} تعديل: ${TY[t].n}</h3></div>`:`<div class="c"><h3>اختر المجلد (نوع السجل)</h3>${GR.map(([g,ks])=>`<h3 class="gh">${g}</h3><div class="ch">${ks.map(k=>`<button class="${k==t?'on':''}" data-ty="${k}"><i>${TY[k].i}</i>${TY[k].n}</button>`).join('')}</div>`).join('')}</div>`)+'<div id="fm"></div>';
+ if(!t)return;
+ const T=TY[t],d=r?r.d:{},v=x=>E(x??'');
+ const ctl=f=>{const a=`data-k="${E(f.l)}"`,x=d[f.l];return f.t=='sel'?`<select ${a}><option value=""></option>${f.o.map(o=>`<option${x==o?' selected':''}>${o}</option>`).join('')}</select>`:f.t=='area'?`<textarea ${a} rows="2">${v(x)}</textarea>`:`<input ${a} type="${f.t}" value="${v(x)}">`};
+ const info=r?`<div class="info">أضافه: ${E(r.cb||'—')}${r.ca?' · '+fmtT(r.ca):''}<br>آخر تعديل: ${E(r.ub||'—')}${r.ua?' · '+fmtT(r.ua):''}</div>`:'';
+ $('#fm').innerHTML=`<div class="c"><div class="md"><button data-md="data">✍️ كتابة السجل<small>املأ البيانات من اللوحة</small></button><button data-md="file">📎 رفع ملف فقط<small>Word / Excel / PowerPoint / PDF</small></button></div><label>التاريخ</label><input id="f-date" type="date" value="${r?E(r.date):today()}"><div id="sec-d">${T.f.map(f=>`<label>${E(f.l)}</label>${ctl(f)}`).join('')}</div><div id="sec-f"><label>عنوان الملف</label><input id="f-title" value="${v(r&&r.title)}"></div><label>المسؤول</label><input id="f-by" value="${v(r?r.by:who())}"><label>الحالة</label><select id="f-st">${(AR.includes(t)?AS:ST).map(s=>`<option${r&&r.st==s[0]?' selected':''}>${s[0]}</option>`).join('')}</select><label>ملاحظات</label><textarea id="f-note" rows="2">${v(r&&r.note)}</textarea><label id="fl-l"></label><div id="fl"></div><label class="b g">إضافة ملف<input type="file" id="att" accept=".docx,.xlsx,.pptx,.pdf" multiple hidden></label>${info}<div class="row"><button class="b" data-a="save">حفظ</button>${r&&canDel(r)?'<button class="b d" data-a="del">حذف</button>':''}<button class="b g" data-go="list">إلغاء</button></div></div>`;
+ applyMode();drawFL()}
+function applyMode(){
+ const f=MODE=='file';document.querySelectorAll('[data-md]').forEach(b=>b.classList.toggle('on',b.dataset.md==MODE));
+ const a=$('#sec-d'),b=$('#sec-f'),l=$('#fl-l');if(a)a.hidden=f;if(b)b.hidden=!f;
+ if(l)l.textContent=f?'الملف (إلزامي) — Word / Excel / PowerPoint / PDF حتى 4 ميجا':'ملفات مرفقة (اختياري) — Word / Excel / PowerPoint / PDF حتى 4 ميجا'}
+async function save(){
+ const fm=MODE=='file',d={};if(!fm)document.querySelectorAll('#fm [data-k]').forEach(x=>{if(x.value.trim())d[x.dataset.k]=x.value.trim()});
+ const title=fm?$('#f-title').value.trim():'';
+ if(fm){if(!title)return toast('اكتب عنوان الملف');if(!FL.length)return toast('أضف ملفًا أولًا')}
+ else if(!Object.keys(d).length&&!FL.length)return toast('أدخل بيانات السجل أولًا');
+ const B=$('[data-a=save]');B.disabled=true;
+ const now=stamp(),r={id:ed?ed.id:rid(),type:cur,mode:MODE,title,date:$('#f-date').value||today(),by:$('#f-by').value.trim(),st:$('#f-st').value,note:$('#f-note').value.trim(),d,cb:ed?ed.cb:who(),ca:ed?ed.ca:now,ub:who(),ua:now};
+ try{r.files=[];for(const x of FL){if(x.file){toast('جارٍ رفع '+x.name+'…');r.files.push(await upl(x.file))}else r.files.push(x)}}catch(e){B.disabled=false;return toast('تعذر رفع الملف، حاول مرة أخرى')}
+ if(await put(r)){RM.forEach(x=>delf(x).catch(()=>{}));logEv(ed?'edit':'add',r);toast('تم الحفظ');go('list')}else B.disabled=false}
+const hit=r=>{if((F.t=='_a'?!AR.includes(r.type):F.t=='_f'?!r.files.length:F.t&&r.type!=F.t)||F.s&&r.st!=F.s)return false;const h=nz([TY[r.type].n,r.date,r.by,r.st,r.note,r.title,r.cb,r.ub,...Object.values(r.d),...r.files.map(x=>x.name)].join(' '));return nz(F.q).split(/\s+/).filter(Boolean).every(w=>h.includes(w))};
+function list(){
+ $('#v').innerHTML=`<div class="c"><input id="q" type="search" placeholder="ابحث في كل السجلات…" value="${E(F.q)}"><div class="row"><select id="ft"><option value="">كل المجلدات</option><option value="_a"${F.t=='_a'?' selected':''}>🗂️ كل الأرشيف والوثائق</option><option value="_f"${F.t=='_f'?' selected':''}>📎 بها ملفات مرفقة</option>${GR.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>`<option value="${k}"${F.t==k?' selected':''}>${TY[k].n}</option>`).join('')}</optgroup>`).join('')}</select><select id="fs"><option value="">كل الحالات</option>${ALL.map(s=>`<option${F.s==s[0]?' selected':''}>${s[0]}</option>`).join('')}</select></div><div class="row"><span id="cnt" class="mu"></span><button class="b g" data-a="csv">تصدير Excel</button><button class="b g" data-a="bk">نسخة احتياطية (بدون الملفات)</button><label class="b g">استيراد<input type="file" id="imp" accept=".json" hidden></label></div></div><div id="lst"></div>`;
+ drawList()}
+const view_=()=>recs.filter(hit).sort((a,b)=>b.date.localeCompare(a.date));
+const folder=(k,n,ic,nm)=>`<button class="fo${n?'':' z'}" data-t="${k}"><i class="ic">${ic}</i><span class="t">${nm}</span><span class="n">${n}</span></button>`;
+function drawList(){
+ const el=$('#lst');if(!el)return;
+ if(!F.q&&!F.t&&!F.s){
+  $('#cnt').textContent=recs.length+' سجل';
+  el.innerHTML=`<div class="c"><div class="fg">${folder('_a',recs.filter(r=>AR.includes(r.type)).length,'🗂️','كل الأرشيف والوثائق')}${folder('_f',recs.filter(r=>r.files.length).length,'📎','بها ملفات مرفقة')}</div>${GR.map(([g,ks])=>`<h3 class="gh">${g}</h3><div class="fg">${ks.map(k=>folder(k,recs.filter(r=>r.type==k).length,TY[k].i,TY[k].n)).join('')}</div>`).join('')}</div>`;return}
+ const l=view_(),T=TY[F.t];$('#cnt').textContent=l.length+' سجل';
+ const nm=T?T.i+' '+T.n:F.t=='_a'?'🗂️ كل الأرشيف والوثائق':F.t=='_f'?'📎 بها ملفات مرفقة':'نتائج البحث';
+ el.innerHTML=`<div class="c"><div class="fh"><button class="b g" data-t="">← المجلدات</button><b>${nm}</b></div>${T?`<div class="row"><button class="b" data-nw="${F.t}|data">✍️ سجل جديد</button><button class="b g" data-nw="${F.t}|file">📎 رفع ملف</button></div>`:''}</div><div class="c">${l.map(item).join('')||'<p class="mu">لا توجد نتائج.</p>'}</div>`}
+const q=x=>{let s=String(x??'');if(/^[=+@]|^-(?!\d)/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+function csv(){
+ const T=F.t&&TY[F.t],h=['النوع','الطريقة','التاريخ','المسؤول','الحالة','عنوان الملف',...(T?T.f.map(f=>f.l):['التفاصيل']),'ملاحظات','أضافه','تاريخ الإضافة','آخر تعديل بواسطة','تاريخ التعديل'];
+ return'\ufeff'+[h,...view_().reverse().map(r=>[TY[r.type].n,r.mode=='file'?'ملف':'كتابة',r.date,r.by,r.st,r.title,...(T?T.f.map(f=>r.d[f.l]):[Object.entries(r.d).map(e=>e.join(': ')).join(' | ')]),r.note,r.cb,fmtT(r.ca),r.ub,fmtT(r.ua)])].map(a=>a.map(q).join(',')).join('\r\n')}
+const sv=(n,d)=>{try{const b=new Blob([d],{type:n.endsWith('.csv')?'text/csv;charset=utf-8':n.endsWith('.json')?'application/json':'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);toast('تم تجهيز الملف')}catch(e){toast('تعذر حفظ الملف')}};
+async function imp(f){if(!f)return;try{const a=JSON.parse(await f.text());let n=0;for(const x of a){const r=norm(x);if(r&&await put(r))n++}toast('تم استيراد '+n+' سجل')}catch(e){toast('ملف غير صالح')}}
+const CH=18e4,b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},ck=(id,i)=>db.doc('fchunks/'+id+'_'+i),delf=x=>Promise.all([...Array(x.n)].map((_,i)=>ck(x.id,i).delete()));
+async function upl(f){
+ const id=rid(),s=b64(await f.arrayBuffer()),n=Math.ceil(s.length/CH);
+ for(let i=0;i<n;i+=4)await Promise.all([...Array(Math.min(4,n-i))].map((_,j)=>ck(id,i+j).set({fid:id,i:i+j,d:s.slice((i+j)*CH,(i+j+1)*CH)})));
+ return{id,name:f.name,size:f.size,n}}
+async function getf(x){
+ const p=await Promise.all([...Array(x.n)].map((_,i)=>ck(x.id,i).get())),a=atob(p.map(z=>z.data().d).join('')),u=new Uint8Array(a.length);
+ for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return u}
+const drawFL=()=>{const el=$('#fl');if(el)el.innerHTML=FL.map((x,i)=>`<div class="fi"><span class="gr">📎 ${E(x.name)} <span class="mu">${Math.ceil(x.size/1024)} KB${x.file?' – سيُرفع عند الحفظ':''}</span></span><button class="b g" data-a="pvf" data-i="${i}">فتح</button>${x.file?'':`<button class="b g" data-a="dl" data-i="${i}">تنزيل</button>`}<button class="b g" data-a="rf" data-i="${i}">✕</button></div>`).join('')||'<p class="mu">لا توجد ملفات مرفقة.</p>'};
+/* ===== معاينة الملفات داخل التطبيق ===== */
+const LIB={},lib=(k,src)=>LIB[k]||(LIB[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LIB[k];no(new Error(k))};document.head.append(s)}));
+const el_=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+async function openPv(x){
+ PVF=x;PVD=null;$('#pv').hidden=false;document.body.style.overflow='hidden';$('#pvt').textContent=x.name;
+ const b=$('#pvb');b.textContent='';b.append(el_('p','mu pad','جارٍ فتح الملف…'));
+ try{
+  const u8=x.file?new Uint8Array(await x.file.arrayBuffer()):await getf(x);PVD=u8;
+  const ext=x.name.split('.').pop().toLowerCase();b.textContent='';
+  if(ext=='pdf')await pvPdf(u8,b);else if(ext=='docx')await pvDocx(u8,b);else if(ext=='xlsx')await pvXlsx(u8,b);else if(ext=='pptx')await pvPptx(u8,b);else b.append(el_('p','mu pad','لا توجد معاينة لهذا النوع من الملفات.'))
+ }catch(e){b.textContent='';b.append(el_('p','mu pad','تعذر عرض الملف داخل التطبيق. يمكنك تنزيله من زر «تنزيل» بالأعلى.'))}}
+function closePv(){$('#pv').hidden=true;document.body.style.overflow='';$('#pvb').textContent='';PVF=PVD=null}
+async function pvPdf(u8,b){
+ await lib('pdf',CDN+'pdf.js/3.11.174/pdf.min.js');
+ pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await pdfjsLib.getDocument({data:u8.slice()}).promise,n=Math.min(pdf.numPages,40);
+ for(let i=1;i<=n;i++){
+  const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),px=Math.min(1100,Math.max(320,(b.clientWidth||360)*(window.devicePixelRatio||1))),vp=pg.getViewport({scale:px/v0.width}),cv=document.createElement('canvas');
+  cv.width=vp.width;cv.height=vp.height;b.append(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}
+ if(pdf.numPages>n)b.append(el_('p','mu pad','تُعرض أول 40 صفحة فقط. نزّل الملف لرؤية الباقي.'))}
+async function pvDocx(u8,b){
+ await lib('mm',CDN+'mammoth/1.6.0/mammoth.browser.min.js');
+ const ab=u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength);let ok=false;
+ try{await lib('dp','https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js');ok=!!window.DOMPurify}catch(e){}
+ if(ok){
+  const r=await mammoth.convertToHtml({arrayBuffer:ab}),clean=DOMPurify.sanitize(r.value,{FORBID_TAGS:['style','form','input','button','select','textarea'],FORBID_ATTR:['style']});
+  const w=el_('div','dw'),host=el_('div'),sh=host.attachShadow({mode:'open'});
+  sh.innerHTML='<style>:host{display:block}.w{padding:16px;background:#fff;color:#111;font:16px/1.7 Cairo,system-ui,sans-serif}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #bbb;padding:4px 8px}img{max-width:100%;height:auto}</style><div class="w" dir="auto">'+clean+'</div>';
+  w.append(host);b.append(w)}
+ else{const r=await mammoth.extractRawText({arrayBuffer:ab});b.append(el_('div','txt',r.value))}}
+async function pvXlsx(u8,b){
+ await lib('xl',CDN+'xlsx/0.18.5/xlsx.full.min.js');
+ const wb=XLSX.read(u8,{type:'array'}),tabs=el_('div','tabs'),box=el_('div','tw');b.append(tabs,box);
+ const show=i=>{
+  [...tabs.children].forEach((t,j)=>t.classList.toggle('on',j==i));
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]],{header:1,defval:'',raw:false}),t=document.createElement('table');
+  box.textContent='';rows.slice(0,500).forEach(r=>{const tr=document.createElement('tr');r.slice(0,40).forEach(c=>tr.append(el_('td','',c)));t.append(tr)});
+  box.append(t);if(rows.length>500)box.append(el_('p','mu pad','يُعرض أول 500 صف فقط. نزّل الملف لرؤية الباقي.'))};
+ wb.SheetNames.forEach((n,i)=>{const bt=el_('button','',n);bt.onclick=()=>show(i);tabs.append(bt)});show(0)}
+async function pvPptx(u8,b){
+ await lib('zip',CDN+'jszip/3.10.1/jszip.min.js');
+ const z=await JSZip.loadAsync(u8),nm=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,c)=>+a.match(/(\d+)\.xml/)[1]-+c.match(/(\d+)\.xml/)[1]);
+ b.append(el_('p','mu','معاينة نصية للشرائح. نزّل الملف لرؤية التصميم والصور.'));
+ for(let i=0;i<nm.length;i++){
+  const doc=new DOMParser().parseFromString(await z.file(nm[i]).async('string'),'application/xml'),box=el_('div','sl');
+  box.append(el_('h3','','شريحة '+(i+1)));
+  [...doc.getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('')).filter(Boolean).forEach(t=>box.append(el_('p','',t)));
+  b.append(box)}}
+/* ===== حسابي والفريق ===== */
+function acc(){
+ const adm=ME.role=='admin';
+ $('#v').innerHTML=`<div class="c"><h3>👤 ${E(ME.name)}</h3><p class="mu">اسم المستخدم: ${E(ME.un)} – ${adm?'مدير':'عضو'}</p><div class="row"><button class="b d" data-a="out">تسجيل الخروج</button></div></div><div class="c"><h3>تغيير كلمة المرور</h3><label>كلمة المرور الحالية</label><input id="opw" type="password" autocomplete="current-password"><label>كلمة المرور الجديدة (6 أحرف على الأقل)</label><input id="npw" type="password" autocomplete="new-password"><div class="row"><button class="b" data-a="chpw">تغيير</button></div></div>`+(adm?`<div class="c"><h3>إضافة مستخدم</h3><label>الاسم الظاهر</label><input id="an" autocomplete="off"><label>اسم المستخدم (إنجليزي بدون مسافات، أو بريد إلكتروني)</label><input id="au" autocapitalize="off" autocomplete="off"><label>كلمة المرور (6 أحرف على الأقل، سلّمها للمستخدم)</label><input id="ap" autocomplete="off"><label>الصلاحية</label><select id="ar"><option value="user">عضو</option><option value="admin">مدير</option></select><div class="row"><button class="b" data-a="adu">إضافة</button></div><p class="mu">من نسي كلمة المرور وحسابه باسم مستخدم عادي: أوقف حسابه وأنشئ له اسمًا جديدًا. الحسابات المسجلة ببريد إلكتروني تستعيد كلمة المرور برابط يصلها.</p></div><div class="c"><h3>المستخدمون</h3><div id="ul"></div></div><div class="c"><h3>سجل النشاط</h3><div id="lgl"></div><div class="row"><button class="b g" data-a="prune">حذف النشاط الأقدم من 90 يومًا</button></div></div>`:'');
+ accDraw()}
+function accDraw(){
+ if(!ME||!$('#ul'))return;
+ $('#ul').innerHTML=users.map(u=>`<div class="fi"><span class="gr">${E(u.name)} <span class="mu">@${E(u.un)} – ${u.role=='admin'?'مدير':'عضو'}${u.on?'':' – موقوف'}</span></span>${u.id==ME.id?'':`<button class="b g" data-a="urole" data-u="${E(u.id)}">${u.role=='admin'?'جعله عضوًا':'جعله مديرًا'}</button><button class="b g" data-a="uon" data-u="${E(u.id)}">${u.on?'إيقاف':'تفعيل'}</button>`}</div>`).join('');
+ $('#lgl').innerHTML=logs.map(l=>`<div class="fi"><span class="gr"><b>${E(l.u)}</b> ${AL[l.a]||E(l.a)}${l.ty&&TY[l.ty]?' – '+TY[l.ty].n:''}${l.ti?' – '+E(l.ti):''}<div class="mu">${fmtT(l.t)}</div></span></div>`).join('')||'<p class="mu">لا يوجد نشاط بعد.</p>'}
+const adminsLeft=id=>users.filter(x=>x.role=='admin'&&x.on&&x.id!=id).length;
+async function uset(id,p){try{await db.doc('users/'+id).update(p);return true}catch(e){toast('تعذر التنفيذ');return false}}
+async function addUser(){
+ const name=$('#an').value.trim(),un=unameN($('#au').value),pw=$('#ap').value;
+ if(!name||!validUn(un))return toast('اكتب الاسم واسم مستخدم صحيحًا (3 أحرف إنجليزية على الأقل بدون مسافات)');if(pw.length<6)return toast('كلمة المرور 6 أحرف على الأقل');
+ if(users.some(u=>u.un==un||u.name==name))return toast('الاسم أو اسم المستخدم مستخدم من قبل');
+ try{
+  app2=app2||firebase.initializeApp(FIREBASE_CONFIG,'sec');const a2=app2.auth();
+  const uid=(await a2.createUserWithEmailAndPassword(toEmail(un),pw)).user.uid;await a2.signOut();
+  await db.doc('users/'+uid).set({name,un,role:$('#ar').value,on:true,ca:stamp()});
+  ['#an','#au','#ap'].forEach(s=>$(s).value='');toast('تمت إضافة المستخدم')}
+ catch(e){toast(e.code=='auth/email-already-in-use'?'اسم المستخدم مستخدم من قبل (حتى لو كان الحساب موقوفًا)':'تعذرت الإضافة')}}
+async function chPw(){
+ const o=$('#opw').value,n=$('#npw').value;if(n.length<6)return toast('كلمة المرور الجديدة 6 أحرف على الأقل');
+ try{const u=auth.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);$('#opw').value=$('#npw').value='';toast('تم تغيير كلمة المرور')}
+ catch(e){toast(/wrong-password|invalid-credential/.test(e.code||'')?'كلمة المرور الحالية غير صحيحة':'تعذر تغيير كلمة المرور')}}
+async function prune(){
+ try{const iso=new Date(Date.now()-90*864e5).toISOString(),s=await db.collection('log').where('t','<',iso).limit(300).get();for(const d of s.docs)await d.ref.delete();toast('تم حذف '+s.size+' من سجل النشاط')}catch(e){toast('تعذر الحذف')}}
+function go(v,x){
+ if(authState()!='ok')return gateView(authState());
+ view=v;ed=x||null;if(v=='new'){cur=x?x.type:null}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==(x?'list':v)));
+ ({home,new:form,list,acc})[v]();scrollTo(0,0)}
+function goNew(k,m){if(authState()!='ok')return;view='new';ed=null;cur=k;MODE=m;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v=='new'));form();scrollTo(0,0)}
+const render=()=>authState()!='ok'?0:view=='home'?home():view=='list'?drawList():view=='acc'?accDraw():0;
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-v],[data-go],[data-t],[data-id],[data-ty],[data-a],[data-pv],[data-nw],[data-md]');if(!g)return;const D=g.dataset;
+ if(D.a=='login')login();
+ else if(D.a=='forgot')forgot();
+ else if(D.a=='gosetup'){SU=true;lastAS='';refresh()}
+ else if(D.a=='gologin'){SU=false;lastAS='';refresh()}
+ else if(D.a=='setup')setup();
+ else if(D.a=='out'){ed=null;cur=null;auth.signOut()}
+ else if(D.pv){const[i,n]=D.pv.split('|'),r=recs.find(x=>x.id==i);if(r&&r.files[+n])openPv(r.files[+n])}
+ else if(D.nw){const[k,m]=D.nw.split('|');goNew(k,m)}
+ else if(D.md){MODE=D.md;applyMode()}
+ else if(D.v||D.go)go(D.v||D.go);
+ else if(D.t!==undefined){F={q:'',t:D.t,s:''};go('list')}
+ else if(D.id){const r=recs.find(x=>x.id==D.id);if(r)go('new',r)}
+ else if(D.ty){cur=D.ty;ed=null;form()}
+ else if(D.a=='save')save();
+ else if(D.a=='del'){if(g.dataset.s){const id=ed.id;await del(id);toast('تم الحذف');go('list')}else{g.dataset.s=1;g.textContent='اضغط للتأكيد'}}
+ else if(D.a=='rf'){const x=FL.splice(+D.i,1)[0];if(!x.file)RM.push(x);drawFL()}
+ else if(D.a=='pvf'){const x=FL[+D.i];if(x)openPv(x)}
+ else if(D.a=='dl'){const x=FL[+D.i];toast('جارٍ تجهيز الملف…');try{sv(x.name,await getf(x))}catch(e){toast('تعذر تحميل الملف')}}
+ else if(D.a=='pvx')closePv();
+ else if(D.a=='pvdl'){if(PVD)sv(PVF.name,PVD);else toast('الملف لم يجهز بعد')}
+ else if(D.a=='csv')sv('quality-records-'+today()+'.csv',csv());
+ else if(D.a=='bk')sv('fsms-backup-'+today()+'.json',JSON.stringify(recs.map(r=>({...r,files:[]}))))
+ else if(D.a=='adu')addUser();
+ else if(D.a=='chpw')chPw();
+ else if(D.a=='prune')prune();
+ else if(D.a=='urole'){const u=users.find(x=>x.id==D.u);if(!u)return;if(u.role=='admin'&&!adminsLeft(u.id))return toast('يجب أن يبقى مدير واحد على الأقل');uset(u.id,{role:u.role=='admin'?'user':'admin'})}
+ else if(D.a=='uon'){const u=users.find(x=>x.id==D.u);if(!u)return;if(u.on&&u.role=='admin'&&!adminsLeft(u.id))return toast('يجب أن يبقى مدير واحد على الأقل');uset(u.id,{on:!u.on})}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){F.q=e.target.value;drawList()}});
+document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'&&!$('#pv').hidden)closePv();
+ if(e.key=='Enter'){const i=e.target.id;if(i=='lu'||i=='lp')login();else if(i&&i.startsWith('su-'))setup()}});
+document.addEventListener('change',e=>{const i=e.target.id;if(i=='ft'){F.t=e.target.value;drawList()}else if(i=='fs'){F.s=e.target.value;drawList()}else if(i=='imp')imp(e.target.files[0]);else if(i=='att'){for(const f of e.target.files){if(!/\.(docx|xlsx|pptx|pdf)$/i.test(f.name))toast('الصيغ المدعومة: docx و xlsx و pptx و pdf');else if(f.size>4e6)toast('الحد الأقصى 4 ميجا للملف');else FL.push({file:f,name:f.name,size:f.size})}e.target.value='';drawFL()}});
+/* ===== التشغيل ===== */
+(function(){
+ if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.projectId){
+  $('#v').innerHTML='<div class="c"><h3>لم تُضبط بيانات Firebase بعد</h3><p class="mu">افتح ملف index.html بمحرر نصوص، والصق بيانات مشروعك داخل FIREBASE_CONFIG في أعلى الكود، ثم أعد رفع الملف.</p></div>';return}
+ firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+ auth.onAuthStateChanged(async u=>{
+  if(BOOT)return;
+  if(!u){stopSubs();ME=null;AUTHREADY=true;lastAS='';refresh();return}
+  try{
+   const s=await db.doc('users/'+u.uid).get();
+   if(!s.exists){toast('هذا الحساب غير مفعّل في النظام');await auth.signOut();return}
+   const x=normU(s.data(),u.uid);
+   if(!x||!x.on){toast('هذا الحساب موقوف، تواصل مع المدير');await auth.signOut();return}
+   ME=x;AUTHREADY=true;startSubs();lastAS='';refresh();
+   if(JUSTLOGIN){JUSTLOGIN=false;logEv('login')}
+  }catch(e){toast('تعذر تحميل بيانات الحساب');try{await auth.signOut()}catch(_){}}});
+ setTimeout(()=>{if(!AUTHREADY)toast('تعذر الاتصال بالخادم حاليًا، تحقق من الإنترنت')},1e4);
+})();
+</script>
+</body>
+</html>
